@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube 財經頻道最新解析</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1c2430;
+      --muted: #5d6a7c;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --warn-bg: #fff8eb;
+      --warn-border: #f2cf8d;
+      --warn-text: #7c4d00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #132238, #1f3a60);
+      color: #fff;
+      padding: 28px 20px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+    }
+    header p {
+      margin: 0;
+      color: #d6e2f2;
+      font-size: 0.95rem;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #c2d4ec;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    main {
+      padding: 24px 20px 48px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .channel-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .search-box {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      min-width: 240px;
+      font-size: 0.92rem;
+      background: var(--surface);
+    }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .ch-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.45;
+    }
+    .card h2 a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .card h2 a:hover { color: var(--accent); text-decoration: underline; }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+    .view-text {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.89rem;
+    }
+    li + li { margin-top: 4px; }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+    }
+    .watch-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .watch-link:hover { text-decoration: underline; }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>YouTube 財經頻道最新解析</h1>
+      <p>多頻道不定時更新追蹤與簡要內容分析（獨立架構，與現有雷達資料完全隔離）</p>
+      <div class="meta-bar">
+        <span class="badge" id="updatedAt">資料載入中…</span>
+        <span class="badge" id="channelCount">追蹤頻道：-</span>
+        <span class="badge" id="videoCount">收錄影片：-</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      免責聲明：本頁面內容係依各頻道公開影片中繼資料與逐字稿整理之學習紀錄，非投資建議。投資人應獨立思考並自負盈虧。
+    </div>
+
+    <div class="controls">
+      <div class="channel-tabs" id="channelTabs"></div>
+      <input type="search" id="searchInput" class="search-box" placeholder="搜尋標題、關鍵訊號或標的…" />
+    </div>
+
+    <div class="grid" id="videoGrid"></div>
+  </main>
+
+  <script>
+    const FALLBACK_DATA = {"updated_at": "2026-12-21T22:38:00+08:00", "site_url": "https://futurewin888.github.io/news", "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存，不與現有雷達資料混用。", "channels": [{"channel_key": "richtohappy", "channel_name": "金唬男【美股】唬口直斷", "channel_id": "", "channel_url": "https://www.youtube.com/@richtohappy", "update_note": "每週二、四、日更（支援不定時加更）", "enabled": true}, {"channel_key": "ctsfeatured", "channel_name": "鈔錢部署–華視優選", "channel_id": "UCA_hK5eRICBdSOLlXKESvEg", "channel_url": "http://www.youtube.com/channel/UCA_hK5eRICBdSOLlXKESvEg", "update_note": "每週一、四晚間首播／精華不定時上架", "enabled": true}, {"channel_key": "leon888", "channel_name": "李永年", "channel_id": "UCya5E2GyEep6HuEsmLUcyWA", "channel_url": "http://www.youtube.com/channel/UCya5E2GyEep6HuEsmLUcyWA", "update_note": "不定時直播與盤後解盤", "enabled": true}], "videos": [{"record_id": "eKn2tRmwM9k_seed", "publish_date": "2026-12-20", "channel_key": "richtohappy", "channel_name": "金唬男【美股】唬口直斷", "video_id": "eKn2tRmwM9k", "video_url": "http://www.youtube.com/watch?v=eKn2tRmwM9k", "title": "那斯達克連破兩道關卡，偏偏少了這個訊號！美股這波暴漲，要注意延續的力道是否足夠?", "market_view": "美股指數雖出現突破均線或趨勢線訊號，但量能延續與均線回測有效性是關鍵；偏向短線應對與嚴守停損，避免拉開均線後盲目追價。", "key_signals": ["那斯達克突破均線與下降趨勢線、均線翻揚及二日法則，但突破當日缺少明顯帶量", "標普 500 突破 23 日均線，後續觀察量價配合與回測均線有效性", "道瓊留意均線關卡，四巫日異常成交量先略過不硬修", "費城半導體突破整理型態波段上漲，但仍先以反彈視之"], "risk_notes": ["第二階段交易者常見盲點：處分效應（賣賺留賠）、過度依賴大盤、缺乏貫徹的系統與市場循環辨識", "記憶體與航運具擴產與景氣循環時差，慎防未來產能過剩風險", "高估值科技／AI 標的需區分情緒與實際訂單／獲利兌現，防範鋸齒震盪", "核心紀律：分批進場、快速停損、只有賺錢可以加碼、不接受帳上盈餘變成虧損"], "status": "SUMMARIZED"}, {"record_id": "VikdOev6Z4o_seed", "publish_date": "2026-12-19", "channel_key": "ctsfeatured", "channel_name": "鈔錢部署–華視優選", "video_id": "VikdOev6Z4o", "video_url": "http://www.youtube.com/watch?v=VikdOev6Z4o", "title": "【精華】AI短空 那些好股安心抱？趁AI休息 廖婉婷改推3檔傳產穩穩賺《鈔錢部署》盧燕俐 ft.廖婉婷 20261220", "market_view": "台股具牛長熊短特性，當 AI 族群短線休息時，可轉向檢視具防禦性、獲利與配息穩健的傳產或高股息標的。", "key_signals": ["宏全：獲利與配息穩健，具防禦型與殖利率觀察價值", "研華：轉型切入工業自動化與半導體設備，留意接單出貨比與估值水位", "油價回落受惠的航運族群（貨櫃、散裝、航空）與部分紡織個股"], "risk_notes": ["震盪或空頭階段較難熬，需找到適合自身的投資策略", "節目內容僅供參考，投資人應獨立判斷並自負風險"], "status": "SUMMARIZED"}, {"record_id": "kxG8RTcz6ag_seed", "publish_date": "2026-12-19", "channel_key": "ctsfeatured", "channel_name": "鈔錢部署–華視優選", "video_id": "kxG8RTcz6ag", "video_url": "http://www.youtube.com/watch?v=kxG8RTcz6ag", "title": "【精華】AI趨勢看緩？前景面臨哪些阻礙？廖婉婷：回神得等這訊號《鈔錢部署》盧燕俐 ft.廖婉婷 20261219", "market_view": "AI 長線趨勢仍受關注，但近期發展出現「緩」的跡象與具體瓶頸，需觀察出貨順暢度與資金成本變化。", "key_signals": ["供需與成本：零組件漲價侵蝕下游獲利，融資與貸款成本上升", "基礎設施與監管：資料中心建設受電力、水費、環保與民意政策影響", "後續觀察新世代架構／組裝出貨順暢度，以及油價與利率變化"], "risk_notes": ["大型語言模型／AI 廠商面臨競爭與營收成長是否超乎高期待", "需區分短期雜音與具體結構性瓶頸"], "status": "SUMMARIZED"}, {"record_id": "MXEhX5cjcn8_seed", "publish_date": "2026-12-18", "channel_key": "ctsfeatured", "channel_name": "鈔錢部署–華視優選", "video_id": "MXEhX5cjcn8", "video_url": "http://www.youtube.com/watch?v=MXEhX5cjcn8", "title": "【精華】外資為何喊聯發科目標7000？陳慧明：空頭無妨 這2檔安心接《鈔錢部署》盧燕俐 ft.陳慧明 20261218", "market_view": "拆解外資對聯發科高目標價邏輯，多與中長線 EPS 預估與本益比有關；盤勢震盪下聚焦高護城河龍頭。", "key_signals": ["CSP 與大廠自研晶片（ASIC）需求擴散，但具 ASIC 設計能力的廠商有限", "點名台積電與聯發科具高護城河、跨入 AI 伺服器／車用／機器人賽道"], "risk_notes": ["2027～2028 年客戶與出貨變數仍大，遠期目標價需審慎評估"], "status": "SUMMARIZED"}, {"record_id": "wSalCqM3ans_seed", "publish_date": "2026-12-18", "channel_key": "leon888", "channel_name": "李永年", "video_id": "wSalCqM3ans", "video_url": "http://www.youtube.com/watch?v=wSalCqM3ans", "title": "【看到異常狀況】昨天夜盤明明大漲，今天為什麼開高走低...?下週又該如何應對 ? | Mr.永年 李 2026/12/18", "market_view": "夜盤與美股大漲後台股卻出現帶量開高走低，呈現短線量價背離與獲利了結壓力，下週需觀察能否消化黑K缺口。", "key_signals": ["留意權值股撐盤、外資期現貨動向與投信急漲後獲利落袋動作", "觀察後續交易日是否站回並消化當日黑K／跳空缺口壓力"], "risk_notes": ["以美光財報亮眼但股價承壓為例：當漲幅與估值提前反映甚至超越實質表現，容易引發修正", "辨別短線洗盤換手 vs. 弱勢反彈再探底；資料僅供參考，請勿看節目跟單操作"], "status": "SUMMARIZED"}]};
+
+    let state = {
+      data: FALLBACK_DATA,
+      selectedChannel: "ALL",
+      keyword: ""
+    };
+
+    async function loadData() {
+      try {
+        const res = await fetch("./data.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        state.data = await res.json();
+      } catch (err) {
+        console.warn("改用內建備援資料：", err.message);
+        state.data = FALLBACK_DATA;
+      }
+      render();
+    }
+
+    function render() {
+      const { channels = [], videos = [], updated_at = "" } = state.data;
+      document.getElementById("updatedAt").textContent = "更新時間：" + (updated_at ? updated_at.slice(0, 16).replace("T", " ") : "未知");
+      document.getElementById("channelCount").textContent = "追蹤頻道：" + channels.length;
+      document.getElementById("videoCount").textContent = "收錄影片：" + videos.length;
+
+      const tabsEl = document.getElementById("channelTabs");
+      tabsEl.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.className = "tab-btn" + (state.selectedChannel === "ALL" ? " active" : "");
+      allBtn.textContent = "全部頻道";
+      allBtn.onclick = () => { state.selectedChannel = "ALL"; render(); };
+      tabsEl.appendChild(allBtn);
+
+      channels.forEach((ch) => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (state.selectedChannel === ch.channel_key ? " active" : "");
+        btn.textContent = ch.channel_name;
+        btn.onclick = () => { state.selectedChannel = ch.channel_key; render(); };
+        tabsEl.appendChild(btn);
+      });
+
+      const kw = state.keyword.trim().toLowerCase();
+      const filtered = videos
+        .filter((v) => state.selectedChannel === "ALL" || v.channel_key === state.selectedChannel)
+        .filter((v) => {
+          if (!kw) return true;
+          const haystack = [
+            v.title,
+            v.channel_name,
+            v.market_view,
+            ...(v.key_signals || []),
+            ...(v.risk_notes || [])
+          ].join(" ").toLowerCase();
+          return haystack.includes(kw);
+        })
+        .sort((a, b) => String(b.publish_date || "").localeCompare(String(a.publish_date || "")));
+
+      const grid = document.getElementById("videoGrid");
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "目前沒有符合條件的影片解析紀錄。";
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((v) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const signalsHtml = (v.key_signals || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+        const risksHtml = (v.risk_notes || []).map((r) => `<li>${escapeHtml(r)}</li>`).join("");
+
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="ch-pill">${escapeHtml(v.channel_name)}</span>
+            <span>${escapeHtml(v.publish_date || "")}</span>
+          </div>
+          <h2><a href="${escapeAttr(v.video_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a></h2>
+          <div>
+            <div class="section-label">核心觀點</div>
+            <p class="view-text">${escapeHtml(v.market_view || "尚無摘要")}</p>
+          </div>
+          ${signalsHtml ? `<div><div class="section-label">關鍵訊號與觀察</div><ul>${signalsHtml}</ul></div>` : ""}
+          ${risksHtml ? `<div><div class="section-label">風險與紀律提醒</div><ul>${risksHtml}</ul></div>` : ""}
+          <div class="card-footer">
+            <span>狀態：${escapeHtml(v.status || "SUMMARIZED")}</span>
+            <a class="watch-link" href="${escapeAttr(v.video_url)}" target="_blank" rel="noopener noreferrer">前往觀看 ↗</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.keyword = e.target.value;
+      render();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
