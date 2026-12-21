@@ -1,0 +1,44 @@
+name: Update Multi-Channel YouTube News
+
+on:
+  schedule:
+    # 每 2 小時執行一次（UTC 時間，對應台灣時間偶數/奇數整點）
+    - cron: "15 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --upgrade requests
+
+      - name: Run news updater script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL }}
+          GAS_WEBHOOK_TOKEN: ${{ secrets.GAS_WEBHOOK_TOKEN }}
+        run: python scripts/update_news.py
+
+      - name: Commit and push updated data.json
+        run: |
+          if git diff --quiet data.json; then
+            echo "沒有新增影片，略過 commit。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "chore: auto-update latest YouTube video summaries"
+          git push
