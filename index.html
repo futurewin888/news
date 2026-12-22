@@ -13,6 +13,9 @@
       --border: #dfe5ee;
       --accent: #1d4ed8;
       --accent-soft: #eff4ff;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
       --warn-bg: #fff8eb;
       --warn-border: #f2cf8d;
       --warn-text: #7c4d00;
@@ -113,9 +116,22 @@
       cursor: pointer;
       transition: opacity 0.15s ease;
     }
-    .update-btn:hover:not(:disabled) { opacity: 0.9; }
-    .update-btn:disabled {
-      opacity: 0.6;
+    .clean-btn {
+      border: 1px solid var(--danger-border);
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .update-btn:hover:not(:disabled),
+    .clean-btn:hover:not(:disabled) { opacity: 0.88; }
+    .update-btn:disabled,
+    .clean-btn:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
     .update-bar {
@@ -251,11 +267,12 @@
       <div class="right-controls">
         <input type="search" id="searchInput" class="search-box" placeholder="搜尋標題、關鍵訊號或標的…" />
         <button id="btnManualUpdate" type="button" class="update-btn">🔄 手動更新新聞</button>
+        <button id="btnCleanFailed" type="button" class="clean-btn">🧹 清除失敗紀錄</button>
       </div>
     </div>
 
     <div class="update-bar">
-      <span id="updateStatus">提示：點擊「手動更新新聞」會觸發 GitHub Actions 抓取最新影片與摘要。</span>
+      <span id="updateStatus">提示：可使用「手動更新新聞」觸發 GitHub Actions，或用「清除失敗紀錄」移除 SUMMARY_FAILED 項目。</span>
       <button id="btnClearToken" type="button" class="link-btn">清除已存 Token</button>
     </div>
 
@@ -269,7 +286,62 @@
     const BRANCH = "main";
     const TOKEN_STORAGE_KEY = "gh_news_dispatch_token";
 
-    const FALLBACK_DATA = {"updated_at": "2026-12-21T22:38:00+08:00", "site_url": "https://futurewin888.github.io/news", "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存，不與現有雷達資料混用。", "channels": [{"channel_key": "richtohappy", "channel_name": "金唬男【美股】唬口直斷", "channel_id": "", "channel_url": "https://www.youtube.com/@richtohappy", "update_note": "每週二、四、日更（支援不定時加更）", "enabled": true}, {"channel_key": "ctsfeatured", "channel_name": "鈔錢部署–華視優選", "channel_id": "UCA_hK5eRICBdSOLlXKESvEg", "channel_url": "http://www.youtube.com/channel/UCA_hK5eRICBdSOLlXKESvEg", "update_note": "每週一、四晚間首播／精華不定時上架", "enabled": true}, {"channel_key": "leon888", "channel_name": "李永年", "channel_id": "UCya5E2GyEep6HuEsmLUcyWA", "channel_url": "http://www.youtube.com/channel/UCya5E2GyEep6HuEsmLUcyWA", "update_note": "不定時直播與盤後解盤", "enabled": true}], "videos": [{"record_id": "eKn2tRmwM9k_seed", "publish_date": "2026-12-20", "channel_key": "richtohappy", "channel_name": "金唬男【美股】唬口直斷", "video_id": "eKn2tRmwM9k", "video_url": "http://www.youtube.com/watch?v=eKn2tRmwM9k", "title": "那斯達克連破兩道關卡，偏偏少了這個訊號！美股這波暴漲，要注意延續的力道是否足夠?", "market_view": "美股指數雖出現突破均線或趨勢線訊號，但量能延續與均線回測有效性是關鍵；偏向短線應對與嚴守停損，避免拉開均線後盲目追價。", "key_signals": ["那斯達克突破均線與下降趨勢線、均線翻揚及二日法則，但突破當日缺少明顯帶量", "標普 500 突破 23 日均線，後續觀察量價配合與回測均線有效性", "道瓊留意均線關卡，四巫日異常成交量先略過不硬修", "費城半導體突破整理型態波段上漲，但仍先以反彈視之"], "risk_notes": ["第二階段交易者常見盲點：處分效應（賣賺留賠）、過度依賴大盤、缺乏貫徹的系統與市場循環辨識", "記憶體與航運具擴產與景氣循環時差，慎防未來產能過剩風險", "高估值科技／AI 標的需區分情緒與實際訂單／獲利兌現，防範鋸齒震盪", "核心紀律：分批進場、快速停損、只有賺錢可以加碼、不接受帳上盈餘變成虧損"], "status": "SUMMARIZED"}, {"record_id": "VikdOev6Z4o_seed", "publish_date": "2026-12-19", "channel_key": "ctsfeatured", "channel_name": "鈔錢部署–華視優選", "video_id": "VikdOev6Z4o", "video_url": "http://www.youtube.com/watch?v=VikdOev6Z4o", "title": "【精華】AI短空 那些好股安心抱？趁AI休息 廖婉婷改推3檔傳產穩穩賺《鈔錢部署》盧燕俐 ft.廖婉婷 20261220", "market_view": "台股具牛長熊短特性，當 AI 族群短線休息時，可轉向檢視具防禦性、獲利與配息穩健的傳產或高股息標的。", "key_signals": ["宏全：獲利與配息穩健，具防禦型與殖利率觀察價值", "研華：轉型切入工業自動化與半導體設備，留意接單出貨比與估值水位", "油價回落受惠的航運族群（貨櫃、散裝、航空）與部分紡織個股"], "risk_notes": ["震盪或空頭階段較難熬，需找到適合自身的投資策略", "節目內容僅供參考，投資人應獨立判斷並自負風險"], "status": "SUMMARIZED"}, {"record_id": "kxG8RTcz6ag_seed", "publish_date": "2026-12-19", "channel_key": "ctsfeatured", "channel_name": "鈔錢部署–華視優選", "video_id": "kxG8RTcz6ag", "video_url": "http://www.youtube.com/watch?v=kxG8RTcz6ag", "title": "【精華】AI趨勢看緩？前景面臨哪些阻礙？廖婉婷：回神得等這訊號《鈔錢部署》盧燕俐 ft.廖婉婷 20261219", "market_view": "AI 長線趨勢仍受關注，但近期發展出現「緩」的跡象與具體瓶頸，需觀察出貨順暢度與資金成本變化。", "key_signals": ["供需與成本：零組件漲價侵蝕下游獲利，融資與貸款成本上升", "基礎設施與監管：資料中心建設受電力、水費、環保與民意政策影響", "後續觀察新世代架構／組裝出貨順暢度，以及油價與利率變化"], "risk_notes": ["大型語言模型／AI 廠商面臨競爭與營收成長是否超乎高期待", "需區分短期雜音與具體結構性瓶頸"], "status": "SUMMARIZED"}, {"record_id": "MXEhX5cjcn8_seed", "publish_date": "2026-12-18", "channel_key": "ctsfeatured", "channel_name": "鈔錢部署–華視優選", "video_id": "MXEhX5cjcn8", "video_url": "http://www.youtube.com/watch?v=MXEhX5cjcn8", "title": "【精華】外資為何喊聯發科目標7000？陳慧明：空頭無妨 這2檔安心接《鈔錢部署》盧燕俐 ft.陳慧明 20261218", "market_view": "拆解外資對聯發科高目標價邏輯，多與中長線 EPS 預估與本益比有關；盤勢震盪下聚焦高護城河龍頭。", "key_signals": ["CSP 與大廠自研晶片（ASIC）需求擴散，但具 ASIC 設計能力的廠商有限", "點名台積電與聯發科具高護城河、跨入 AI 伺服器／車用／機器人賽道"], "risk_notes": ["2027～2028 年客戶與出貨變數仍大，遠期目標價需審慎評估"], "status": "SUMMARIZED"}, {"record_id": "wSalCqM3ans_seed", "publish_date": "2026-12-18", "channel_key": "leon888", "channel_name": "李永年", "video_id": "wSalCqM3ans", "video_url": "http://www.youtube.com/watch?v=wSalCqM3ans", "title": "【看到異常狀況】昨天夜盤明明大漲，今天為什麼開高走低...?下週又該如何應對 ? | Mr.永年 李 2026/12/18", "market_view": "夜盤與美股大漲後台股卻出現帶量開高走低，呈現短線量價背離與獲利了結壓力，下週需觀察能否消化黑K缺口。", "key_signals": ["留意權值股撐盤、外資期現貨動向與投信急漲後獲利落袋動作", "觀察後續交易日是否站回並消化當日黑K／跳空缺口壓力"], "risk_notes": ["以美光財報亮眼但股價承壓為例：當漲幅與估值提前反映甚至超越實質表現，容易引發修正", "辨別短線洗盤換手 vs. 弱勢反彈再探底；資料僅供參考，請勿看節目跟單操作"], "status": "SUMMARIZED"}]};
+    const FALLBACK_DATA = {
+      "updated_at": "2026-12-21T22:38:00+08:00",
+      "site_url": "https://futurewin888.github.io/news",
+      "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存，不與現有雷達資料混用。",
+      "channels": [
+        {
+          "channel_key": "richtohappy",
+          "channel_name": "金唬男【美股】唬口直斷",
+          "channel_id": "",
+          "channel_url": "https://www.youtube.com/@richtohappy",
+          "update_note": "每週二、四、日更（支援不定時加更）",
+          "enabled": true
+        },
+        {
+          "channel_key": "ctsfeatured",
+          "channel_name": "鈔錢部署–華視優選",
+          "channel_id": "UCA_hK5eRICBdSOLlXKESvEg",
+          "channel_url": "http://www.youtube.com/channel/UCA_hK5eRICBdSOLlXKESvEg",
+          "update_note": "每週一、四晚間首播／精華不定時上架",
+          "enabled": true
+        },
+        {
+          "channel_key": "leon888",
+          "channel_name": "李永年",
+          "channel_id": "UCya5E2GyEep6HuEsmLUcyWA",
+          "channel_url": "http://www.youtube.com/channel/UCya5E2GyEep6HuEsmLUcyWA",
+          "update_note": "不定時直播與盤後解盤",
+          "enabled": true
+        }
+      ],
+      "videos": [
+        {
+          "record_id": "eKn2tRmwM9k_seed",
+          "publish_date": "2026-12-20",
+          "channel_key": "richtohappy",
+          "channel_name": "金唬男【美股】唬口直斷",
+          "video_id": "eKn2tRmwM9k",
+          "video_url": "http://www.youtube.com/watch?v=eKn2tRmwM9k",
+          "title": "那斯達克連破兩道關卡，偏偏少了這個訊號！美股這波暴漲，要注意延續的力道是否足夠?",
+          "market_view": "美股指數雖出現突破均線或趨勢線訊號，但量能延續與均線回測有效性是關鍵；偏向短線應對與嚴守停損，避免拉開均線後盲目追價。",
+          "key_signals": [
+            "那斯達克突破均線與下降趨勢線、均線翻揚及二日法則，但突破當日缺少明顯帶量",
+            "標普 500 突破 23 日均線，後續觀察量價配合與回測均線有效性",
+            "道瓊留意均線關卡，四巫日異常成交量先略過不硬修",
+            "費城半導體突破整理型態波段上漲，但仍先以反彈視之"
+          ],
+          "risk_notes": [
+            "第二階段交易者常見盲點：處分效應（賣賺留賠）、過度依賴大盤、缺乏貫徹的系統與市場循環辨識",
+            "記憶體與航運具擴產與景氣循環時差，慎防未來產能過剩風險",
+            "高估值科技／AI 標的需區分情緒與實際訂單／獲利兌現，防範鋸齒震盪",
+            "核心紀律：分批進場、快速停損、只有賺錢可以加碼、不接受帳上盈餘變成虧損"
+          ],
+          "status": "SUMMARIZED"
+        }
+      ]
+    };
 
     let state = {
       data: FALLBACK_DATA,
@@ -378,12 +450,47 @@
       return escapeHtml(str);
     }
 
+    function getOrPromptToken(purposeLabel) {
+      let token = sessionStorage.getItem(TOKEN_STORAGE_KEY);
+      if (!token) {
+        token = window.prompt(
+          `請輸入具備 ${purposeLabel} 的 GitHub Personal Access Token（僅存於本次瀏覽器工作階段）：`
+        );
+        if (!token || !token.trim()) {
+          return null;
+        }
+        token = token.trim();
+        sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+      }
+      return token;
+    }
+
+    function encodeUtf8ToBase64(text) {
+      const bytes = new TextEncoder().encode(text);
+      let binary = "";
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    function decodeBase64ToUtf8(base64Str) {
+      const clean = base64Str.replace(/\n/g, "");
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.keyword = e.target.value;
       render();
     });
 
     const btnUpdate = document.getElementById("btnManualUpdate");
+    const btnCleanFailed = document.getElementById("btnCleanFailed");
     const btnClearToken = document.getElementById("btnClearToken");
     const updateStatus = document.getElementById("updateStatus");
 
@@ -393,20 +500,14 @@
     });
 
     btnUpdate.addEventListener("click", async () => {
-      let token = sessionStorage.getItem(TOKEN_STORAGE_KEY);
+      const token = getOrPromptToken("Actions 寫入權限");
       if (!token) {
-        token = window.prompt(
-          "請輸入具備 Actions 寫入權限的 GitHub Personal Access Token（僅存於本次瀏覽器工作階段）："
-        );
-        if (!token || !token.trim()) {
-          updateStatus.textContent = "已取消手動更新（未輸入 Token）。";
-          return;
-        }
-        token = token.trim();
-        sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+        updateStatus.textContent = "已取消手動更新（未輸入 Token）。";
+        return;
       }
 
       btnUpdate.disabled = true;
+      btnCleanFailed.disabled = true;
       updateStatus.textContent = "⏳ 正在向 GitHub Actions 發送更新指令…";
 
       try {
@@ -436,6 +537,86 @@
         updateStatus.textContent = `❌ 連線錯誤：${err.message}`;
       } finally {
         btnUpdate.disabled = false;
+        btnCleanFailed.disabled = false;
+      }
+    });
+
+    btnCleanFailed.addEventListener("click", async () => {
+      const token = getOrPromptToken("Contents 寫入權限");
+      if (!token) {
+        updateStatus.textContent = "已取消清除失敗紀錄（未輸入 Token）。";
+        return;
+      }
+
+      btnUpdate.disabled = true;
+      btnCleanFailed.disabled = true;
+      updateStatus.textContent = "⏳ 正在讀取 data.json 並檢查 SUMMARY_FAILED 紀錄…";
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data.json?ref=${BRANCH}`;
+        const getRes = await fetch(apiUrl, {
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+        if (!getRes.ok) {
+          if (getRes.status === 401 || getRes.status === 403) {
+            sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+          }
+          throw new Error(`讀取 data.json 失敗 (HTTP ${getRes.status})`);
+        }
+
+        const fileMeta = await getRes.json();
+        const rawJson = decodeBase64ToUtf8(fileMeta.content || "");
+        const parsed = JSON.parse(rawJson);
+
+        const beforeCount = Array.isArray(parsed.videos) ? parsed.videos.length : 0;
+        parsed.videos = (parsed.videos || []).filter((v) => v.status !== "SUMMARY_FAILED");
+        const removedCount = beforeCount - parsed.videos.length;
+
+        if (removedCount === 0) {
+          updateStatus.textContent = "ℹ️ 目前 data.json 中沒有 SUMMARY_FAILED 紀錄。";
+          return;
+        }
+
+        const updatedText = JSON.stringify(parsed, null, 2) + "\n";
+        const base64Content = encodeUtf8ToBase64(updatedText);
+
+        const putRes = await fetch(
+          `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data.json`,
+          {
+            method: "PUT",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: `chore: remove ${removedCount} SUMMARY_FAILED records from web UI`,
+              content: base64Content,
+              sha: fileMeta.sha,
+              branch: BRANCH
+            })
+          }
+        );
+
+        if (!putRes.ok) {
+          const errText = await putRes.text();
+          if (putRes.status === 401 || putRes.status === 403) {
+            sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+          }
+          throw new Error(`寫入 data.json 失敗 (HTTP ${putRes.status})：${errText}`);
+        }
+
+        state.data = parsed;
+        render();
+        updateStatus.textContent = `✅ 已清除 ${removedCount} 筆 SUMMARY_FAILED 紀錄並更新 data.json！接著可按「手動更新新聞」重跑摘要。`;
+      } catch (err) {
+        updateStatus.textContent = `❌ ${err.message}`;
+      } finally {
+        btnUpdate.disabled = false;
+        btnCleanFailed.disabled = false;
       }
     });
 
