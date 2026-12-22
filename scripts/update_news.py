@@ -2,6 +2,7 @@ import datetime
 import json
 import os
 import re
+import time
 import xml.etree.ElementTree as ET
 import requests
 
@@ -9,11 +10,20 @@ DATA_FILE = "data.json"
 MAX_VIDEOS_PER_CHANNEL = 3
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
 GAS_WEBHOOK_URL = os.getenv("GAS_WEBHOOK_URL", "").strip()
 GAS_WEBHOOK_TOKEN = os.getenv("GAS_WEBHOOK_TOKEN", "").strip()
 
-ATOM_NS = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
+GEMINI_TIMEOUT_SECONDS = 75
+GEMINI_MAX_RETRIES = 3
+GEMINI_RETRY_BASE_DELAY = 3
+PER_VIDEO_SLEEP_SECONDS = 2
+
+ATOM_NS = {
+    "atom": "http://www.w3.org/2005/Atom",
+    "yt": "http://www.youtube.com/xml/schemas/2015",
+    "media": "http://search.yahoo.com/mrss/",
+}
 
 
 def load_data():
@@ -62,6 +72,15 @@ def fetch_rss_videos(channel_id, limit=MAX_VIDEOS_PER_CHANNEL):
     return results
 
 
+def _is_retryable_error(err):
+    if isinstance(err, (requests.exceptions.Timeout, requests.exceptions.ConnectionError)):
+        return True
+    if isinstance(err, requests.exceptions.HTTPError) and err.response is not None:
+        return err.response.status_code in (429, 500, 502, 503, 504)
+    msg = str(err)
+    return any(code in msg for code in ("429", "500", "502", "503", "504", "timed out", "Timeout"))
+
+
 def summarize_with_gemini(channel_name, video):
     if not GEMINI_API_KEY:
         return {
@@ -92,26 +111,38 @@ def summarize_with_gemini(channel_name, video):
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
     }
 
-    try:
-        resp = requests.post(endpoint, json=body, timeout=40)
-        resp.raise_for_status()
-        text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
-        parsed = json.loads(text)
-        return {
-            "market_view": str(parsed.get("market_view", "")).strip(),
-            "key_signals": parsed.get("key_signals", []) if isinstance(parsed.get("key_signals"), list) else [],
-            "risk_notes": parsed.get("risk_notes", []) if isinstance(parsed.get("risk_notes"), list) else [],
-            "status": "SUMMARIZED",
-        }
-    except Exception as e:
-        print(f"[WARN] Gemini 摘要失敗 ({video['video_id']}): {e}")
-        return {
-            "market_view": f"偵測到新影片：{video['title']}（自動摘要暫時失敗，請稍後檢視）。",
-            "key_signals": [f"發布日期：{video['publish_date']}"],
-            "risk_notes": ["內容僅供參考，不構成投資建議。"],
-            "status": "SUMMARY_FAILED",
-        }
+    last_err = None
+    for attempt in range(GEMINI_MAX_RETRIES + 1):
+        try:
+            resp = requests.post(endpoint, json=body, timeout=GEMINI_TIMEOUT_SECONDS)
+            resp.raise_for_status()
+            text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+            parsed = json.loads(text)
+            return {
+                "market_view": str(parsed.get("market_view", "")).strip(),
+                "key_signals": parsed.get("key_signals", []) if isinstance(parsed.get("key_signals"), list) else [],
+                "risk_notes": parsed.get("risk_notes", []) if isinstance(parsed.get("risk_notes"), list) else [],
+                "status": "SUMMARIZED",
+            }
+        except Exception as e:
+            last_err = e
+            if attempt < GEMINI_MAX_RETRIES and _is_retryable_error(e):
+                delay = GEMINI_RETRY_BASE_DELAY * (2 ** attempt)
+                print(
+                    f"[RETRY] Gemini 暫時失敗 ({video['video_id']})，第 {attempt + 1}/{GEMINI_MAX_RETRIES} 次重試前等待 {delay} 秒：{e}"
+                )
+                time.sleep(delay)
+                continue
+            break
+
+    print(f"[WARN] Gemini 摘要失敗 ({video['video_id']}): {last_err}")
+    return {
+        "market_view": f"偵測到新影片：{video['title']}（自動摘要暫時失敗，請稍後檢視）。",
+        "key_signals": [f"發布日期：{video['publish_date']}"],
+        "risk_notes": ["內容僅供參考，不構成投資建議。"],
+        "status": "SUMMARY_FAILED",
+    }
 
 
 def push_to_gas(record):
@@ -168,6 +199,9 @@ def main():
             videos.append(new_record)
             existing_ids.add(item["video_id"])
             added += 1
+
+            if PER_VIDEO_SLEEP_SECONDS > 0:
+                time.sleep(PER_VIDEO_SLEEP_SECONDS)
 
     if added > 0:
         videos.sort(key=lambda x: str(x.get("publish_date", "")), reverse=True)
