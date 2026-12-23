@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T20:16:44+08:00",
+  "updated_at": "2026-12-23T20:25:40+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -10,7 +10,7 @@
       "channel_url": "https://www.youtube.com/@richtohappy",
       "update_note": "每週二、四、日更（支援不定時加更）",
       "enabled": true
-    },  
+    },
     {
       "channel_key": "ctsfeatured",
       "channel_name": "鈔錢部署–華視優選",
@@ -37,7 +37,111 @@
     }
   ],
   "videos": [
-    
+    {
+      "record_id": "Q23JwPFUUx8_auto",
+      "publish_date": "2026-12-23",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "Q23JwPFUUx8",
+      "video_url": "https://www.youtube.com/watch?v=Q23JwPFUUx8",
+      "title": "【精華】台股8萬點延後了？3變數打亂時間表 杜金龍揭台積電降成本1招《鈔錢部署》盧燕俐 ft.杜金龍 20261223",
+      "market_view": "偵測到新影片：【精華】台股8萬點延後了？3變數打亂時間表 杜金龍揭台積電降成本1招《鈔錢部署》盧燕俐 ft.杜金龍 20261223（自動摘要暫時失敗，請稍後檢視）。",
+      "key_signals": [
+        "發布日期：2026-12-23"
+      ],
+      "risk_notes": [
+        "內容僅供參考，不構成投資建議。"
+      ],
+      "status": "SUMMARY_FAILED"
+    },
+    {
+      "record_id": "ijfeV4Z4V1s_auto",
+      "publish_date": "2026-12-23",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "ijfeV4Z4V1s",
+      "video_url": "https://www.youtube.com/watch?v=ijfeV4Z4V1s",
+      "title": "【 真的太離譜了! 】故意超跌給你看，演都不想演，連外資都看不下去... | Mr.永年 李 2026/12/23",
+      "market_view": "偵測到新影片：【 真的太離譜了! 】故意超跌給你看，演都不想演，連外資都看不下去... | Mr.永年 李 2026/12/23（自動摘要暫時失敗，請稍後檢視）。",
+      "key_signals": [
+        "發布日期：2026-12-23"
+      ],
+      "risk_notes": [
+        "內容僅供參考，不構成投資建議。"
+      ],
+      "status": "SUMMARY_FAILED"
+    },
+    {
+      "record_id": "64-9r4wy24o_auto",
+      "publish_date": "2026-12-23",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "64-9r4wy24o",
+      "video_url": "https://www.youtube.com/watch?v=64-9r4wy24o",
+      "title": "現在台積電的晶片是美國說的算???  #盤後 #操作思維  #盤勢節奏",
+      "market_view": "探討美國政策對台積電晶片供應鏈與主導權之影響，提醒投資人關注半導體板塊變化並適時調整盤勢操作節奏。",
+      "key_signals": [
+        "美國地緣政治與法規政策對台積電晶片外銷及技術自主權之後續影響",
+        "權值龍頭台積電走勢對整體台股大盤節奏與多空方向的牽動效應",
+        "半導體族群盤後籌碼結構與市場資金輪動之操作思維"
+      ],
+      "risk_notes": [
+        "國際政經局勢與半導體政策變數多，操作時應嚴格控管資金部位並順應節奏調整",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "tCevruVYiNY_auto",
+      "publish_date": "2026-12-23",
+      "channel_key": "amplify_money",
+      "channel_name": "賺錢放大術",
+      "video_id": "tCevruVYiNY",
+      "video_url": "https://www.youtube.com/watch?v=tCevruVYiNY",
+      "title": "抄底還太早？翁偉捷觀察「2訊號」決定多空！｜翁偉捷、白昀霏【#賺錢放大術】20261223 PART1",
+      "market_view": "偵測到新影片：抄底還太早？翁偉捷觀察「2訊號」決定多空！｜翁偉捷、白昀霏【#賺錢放大術】20261223 PART1（自動摘要暫時失敗，請稍後檢視）。",
+      "key_signals": [
+        "發布日期：2026-12-23"
+      ],
+      "risk_notes": [
+        "內容僅供參考，不構成投資建議。"
+      ],
+      "status": "SUMMARY_FAILED"
+    },
+    {
+      "record_id": "LMWfX2EtIuw_auto",
+      "publish_date": "2026-12-23",
+      "channel_key": "amplify_money",
+      "channel_name": "賺錢放大術",
+      "video_id": "LMWfX2EtIuw",
+      "video_url": "https://www.youtube.com/watch?v=LMWfX2EtIuw",
+      "title": "2027代表字「滯」！反彈是假象？翁偉捷示警33K！翻多只看「2訊號」！【#賺錢放大術】20261223｜翁偉捷、白昀霏",
+      "market_view": "偵測到新影片：2027代表字「滯」！反彈是假象？翁偉捷示警33K！翻多只看「2訊號」！【#賺錢放大術】20261223｜翁偉捷、白昀霏（自動摘要暫時失敗，請稍後檢視）。",
+      "key_signals": [
+        "發布日期：2026-12-23"
+      ],
+      "risk_notes": [
+        "內容僅供參考，不構成投資建議。"
+      ],
+      "status": "SUMMARY_FAILED"
+    },
+    {
+      "record_id": "gDqNUmAc8c4_auto",
+      "publish_date": "2026-12-23",
+      "channel_key": "amplify_money",
+      "channel_name": "賺錢放大術",
+      "video_id": "gDqNUmAc8c4",
+      "video_url": "https://www.youtube.com/watch?v=gDqNUmAc8c4",
+      "title": "耶誕節想提款？今天賣股已經來不及！",
+      "market_view": "偵測到新影片：耶誕節想提款？今天賣股已經來不及！（自動摘要暫時失敗，請稍後檢視）。",
+      "key_signals": [
+        "發布日期：2026-12-23"
+      ],
+      "risk_notes": [
+        "內容僅供參考，不構成投資建議。"
+      ],
+      "status": "SUMMARY_FAILED"
+    },
     {
       "record_id": "CO449dxVDOA_auto",
       "publish_date": "2026-12-22",
