@@ -11,7 +11,7 @@ MAX_VIDEOS_PER_CHANNEL = 3
 MAX_NEW_PER_RUN = 2
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 GAS_WEBHOOK_URL = os.getenv("GAS_WEBHOOK_URL", "").strip()
 GAS_WEBHOOK_TOKEN = os.getenv("GAS_WEBHOOK_TOKEN", "").strip()
 
