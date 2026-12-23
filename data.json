@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T00:24:45+08:00",
+  "updated_at": "2026-12-24T00:43:38+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -54,6 +54,46 @@
       "risk_notes": [
         "國際政經局勢與半導體政策變數多，操作時應嚴格控管資金部位並順應節奏調整",
         "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "11aEBHaHWmM_auto",
+      "publish_date": "2026-12-23",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "11aEBHaHWmM",
+      "video_url": "https://www.youtube.com/watch?v=11aEBHaHWmM",
+      "title": "AI走弱，股價早就反映了？杜大師這樣看 #AI股 #杜金龍 #盧燕俐 #shorts 20261223",
+      "market_view": "針對AI股近期回檔，探討利空是否已提早反映在股價表現上，並分析後續盤勢走向。",
+      "key_signals": [
+        "AI類股近期經歷一波明顯修正與回檔",
+        "市場關注利空消息是否已被股價充分反映",
+        "由專家杜金龍解析當前台股與AI相關族群的盤勢變化"
+      ],
+      "risk_notes": [
+        "股票市場波動劇烈，回檔修正期間應留意籌碼變化與技術面支撐",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "Q23JwPFUUx8_auto",
+      "publish_date": "2026-12-23",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "Q23JwPFUUx8",
+      "video_url": "https://www.youtube.com/watch?v=Q23JwPFUUx8",
+      "title": "【精華】台股8萬點延後了？3變數打亂時間表 杜金龍揭台積電降成本1招《鈔錢部署》盧燕俐 ft.杜金龍 20261223",
+      "market_view": "杜金龍看好台股未來挑戰8萬點大關，但因三大變數影響，達標時間點可能出現遞延。",
+      "key_signals": [
+        "台股挑戰8萬點的時程因變數而延後",
+        "解析影響後市行情的3大關鍵變數",
+        "分享操作台積電及降低持股成本的方法"
+      ],
+      "risk_notes": [
+        "投資人應獨立判斷並審慎評估市場風險",
+        "內容僅供參考，不構成任何投資建議"
       ],
       "status": "SUMMARIZED"
     },
