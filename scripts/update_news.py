@@ -115,7 +115,11 @@ def summarize_with_gemini(channel_name, video):
   "risk_notes": ["風險或紀律提醒 1", "內容僅供參考，不構成投資建議"]
 }}"""
 
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": GEMINI_API_KEY,
+    }
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
@@ -124,7 +128,7 @@ def summarize_with_gemini(channel_name, video):
     last_err = None
     for attempt in range(GEMINI_MAX_RETRIES + 1):
         try:
-            resp = requests.post(endpoint, json=body, timeout=GEMINI_TIMEOUT_SECONDS)
+            resp = requests.post(endpoint, headers=headers, json=body, timeout=GEMINI_TIMEOUT_SECONDS)
             resp.raise_for_status()
             text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
             text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
@@ -149,7 +153,12 @@ def summarize_with_gemini(channel_name, video):
                 continue
             break
 
-    print(f"[WARN] Gemini 摘要失敗 ({video['video_id']}): {last_err}")
+    resp_obj = getattr(last_err, "response", None)
+    resp_detail = ""
+    if resp_obj is not None and getattr(resp_obj, "text", None):
+        resp_detail = f" | 回應內容: {resp_obj.text.strip()[:400]}"
+
+    print(f"[WARN] Gemini 摘要失敗 ({video['video_id']}): {last_err}{resp_detail}")
     return {
         "market_view": f"偵測到新影片：{video['title']}（自動摘要暫時失敗，請稍後檢視）。",
         "key_signals": [f"發布日期：{video['publish_date']}"],
