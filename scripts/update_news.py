@@ -8,6 +8,7 @@ import requests
 
 DATA_FILE = "data.json"
 MAX_VIDEOS_PER_CHANNEL = 3
+MAX_NEW_PER_RUN = 2
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
@@ -16,8 +17,9 @@ GAS_WEBHOOK_TOKEN = os.getenv("GAS_WEBHOOK_TOKEN", "").strip()
 
 GEMINI_TIMEOUT_SECONDS = 75
 GEMINI_MAX_RETRIES = 3
-GEMINI_RETRY_BASE_DELAY = 3
-PER_VIDEO_SLEEP_SECONDS = 2
+GEMINI_RETRY_BASE_DELAY = 5
+RATE_LIMIT_RETRY_DELAYS = [65, 90, 120]
+PER_VIDEO_SLEEP_SECONDS = 25
 
 ATOM_NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -72,13 +74,21 @@ def fetch_rss_videos(channel_id, limit=MAX_VIDEOS_PER_CHANNEL):
     return results
 
 
+def _is_rate_limit_error(err):
+    if isinstance(err, requests.exceptions.HTTPError) and err.response is not None:
+        return err.response.status_code == 429
+    return "429" in str(err) or "Too Many Requests" in str(err)
+
+
 def _is_retryable_error(err):
+    if _is_rate_limit_error(err):
+        return True
     if isinstance(err, (requests.exceptions.Timeout, requests.exceptions.ConnectionError)):
         return True
     if isinstance(err, requests.exceptions.HTTPError) and err.response is not None:
-        return err.response.status_code in (429, 500, 502, 503, 504)
+        return err.response.status_code in (500, 502, 503, 504)
     msg = str(err)
-    return any(code in msg for code in ("429", "500", "502", "503", "504", "timed out", "Timeout"))
+    return any(code in msg for code in ("500", "502", "503", "504", "timed out", "Timeout"))
 
 
 def summarize_with_gemini(channel_name, video):
@@ -128,7 +138,10 @@ def summarize_with_gemini(channel_name, video):
         except Exception as e:
             last_err = e
             if attempt < GEMINI_MAX_RETRIES and _is_retryable_error(e):
-                delay = GEMINI_RETRY_BASE_DELAY * (2 ** attempt)
+                if _is_rate_limit_error(e):
+                    delay = RATE_LIMIT_RETRY_DELAYS[min(attempt, len(RATE_LIMIT_RETRY_DELAYS) - 1)]
+                else:
+                    delay = GEMINI_RETRY_BASE_DELAY * (2 ** attempt)
                 print(
                     f"[RETRY] Gemini 暫時失敗 ({video['video_id']})，第 {attempt + 1}/{GEMINI_MAX_RETRIES} 次重試前等待 {delay} 秒：{e}"
                 )
@@ -164,8 +177,11 @@ def main():
     videos = data.get("videos", [])
     existing_ids = {v.get("video_id") for v in videos if v.get("video_id")}
     added = 0
+    reached_limit = False
 
     for ch in channels:
+        if reached_limit:
+            break
         if not ch.get("enabled", False):
             continue
         channel_id = (ch.get("channel_id") or "").strip()
@@ -199,6 +215,11 @@ def main():
             videos.append(new_record)
             existing_ids.add(item["video_id"])
             added += 1
+
+            if MAX_NEW_PER_RUN > 0 and added >= MAX_NEW_PER_RUN:
+                print(f"[INFO] 已達單次處理上限（{MAX_NEW_PER_RUN} 支），剩餘新影片留待下次執行。")
+                reached_limit = True
+                break
 
             if PER_VIDEO_SLEEP_SECONDS > 0:
                 time.sleep(PER_VIDEO_SLEEP_SECONDS)
