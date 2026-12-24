@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T21:27:25+08:00",
+  "updated_at": "2026-12-25T00:09:38+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -73,6 +73,46 @@
       ],
       "risk_notes": [
         "投資人應獨立判斷、審慎評估，自負投資風險",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "gI3P9aqkLC0_auto",
+      "publish_date": "2026-12-24",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "gI3P9aqkLC0",
+      "video_url": "https://www.youtube.com/watch?v=gI3P9aqkLC0",
+      "title": "【還有湯可以喝嗎?】觀察這3大訊號，讓今年你不吃虧... !｜ Mr.永年 李 / Mr.JIMMY 高志銘 / 理財有夠跩",
+      "market_view": "本集探討當前市況下的操作策略，提醒投資人應密切關注市場變化，靈活調整佈局以應對潛在波動。",
+      "key_signals": [
+        "觀察盤勢結構與主流類股的續航力",
+        "留意成交量能的變化與法人動向",
+        "關注總體經濟數據與關鍵技術支撐位"
+      ],
+      "risk_notes": [
+        "投資操作應嚴守紀律，設好停損與停利點",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "GEiL_8VK3Zs_auto",
+      "publish_date": "2026-12-24",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "GEiL_8VK3Zs",
+      "video_url": "https://www.youtube.com/watch?v=GEiL_8VK3Zs",
+      "title": "【預告未知風險】這盤有夠鳥~今年最後四個交易日你要怎麼做?一旦下錯步...就真的麻煩了 ! | Mr.永年 李 2026/12/24",
+      "market_view": "台股盤勢表現牛皮膠著，提醒投資人注意今年最後四個交易日的操盤策略，避免因判斷失誤而陷入風險。",
+      "key_signals": [
+        "關注今年最後四個交易日的盤勢變化與成交量能",
+        "留意年底作帳與結帳行情的潛在影響",
+        "掌握個股技術面與籌碼面的即時變化"
+      ],
+      "risk_notes": [
+        "年底盤勢變數較多，操作宜謹慎嚴守紀律",
         "內容僅供參考，不構成投資建議"
       ],
       "status": "SUMMARIZED"
