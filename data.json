@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T00:43:38+08:00",
+  "updated_at": "2026-12-24T21:27:25+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -37,6 +37,46 @@
     }
   ],
   "videos": [
+    {
+      "record_id": "HxERI2O8cOs_auto",
+      "publish_date": "2026-12-24",
+      "channel_key": "richtohappy",
+      "channel_name": "金唬男【美股】唬口直斷",
+      "video_id": "HxERI2O8cOs",
+      "video_url": "https://www.youtube.com/watch?v=HxERI2O8cOs",
+      "title": "輝達供不應求神話恐破滅！泡沫引爆前，短進短出才是王道",
+      "market_view": "輝達供不應求的神話恐有破滅疑慮，在泡沫引爆風險升溫之際，市場操作應以短進短出為主。",
+      "key_signals": [
+        "輝達供不應求神話恐破滅",
+        "市場潛在泡沫引爆風險",
+        "短進短出的交易策略"
+      ],
+      "risk_notes": [
+        "嚴守停損與資金控管紀律",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "QQ1POe4QOsY_auto",
+      "publish_date": "2026-12-24",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "QQ1POe4QOsY",
+      "video_url": "https://www.youtube.com/watch?v=QQ1POe4QOsY",
+      "title": "台股危機1月解套？AI金融海嘯3階段  輝達、台積電、谷歌跌出甜甜價 為何外資也偷買《鈔錢部署》盧燕俐 ft.吳嘉隆 20261224",
+      "market_view": "台股面臨長達半年走空，總經專家認為AI引發金融海嘯將分為3階段，但判斷AI泡沫言之過早，並點名輝達、台積電與Google等優質標的適合長抱。",
+      "key_signals": [
+        "台美股反轉契機需關注明年1月份的市場變化",
+        "AI產業仍有5年好光景，泡沫化言之過早",
+        "輝達、台積電、Google母公司Alphabet現階段浮現適合長抱的甜甜價"
+      ],
+      "risk_notes": [
+        "投資人應獨立判斷、審慎評估，自負投資風險",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
     {
       "record_id": "64-9r4wy24o_auto",
       "publish_date": "2026-12-23",
