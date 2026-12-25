@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T00:09:38+08:00",
+  "updated_at": "2026-12-26T00:15:37+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -37,6 +37,46 @@
     }
   ],
   "videos": [
+    {
+      "record_id": "7LMpSkhl9ag_auto",
+      "publish_date": "2026-12-25",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "7LMpSkhl9ag",
+      "video_url": "https://www.youtube.com/watch?v=7LMpSkhl9ag",
+      "title": "大股套牢別只會攤平！老杜教你怎麼解困局 #套牢 #杜金龍 #盧燕俐 #shorts 20261225",
+      "market_view": "面對股票套牢困局，專家杜金龍分享了解套思路，提醒投資人不應盲目攤平，應視情況尋求反彈時機進行資產調整。",
+      "key_signals": [
+        "股票套牢時不宜盲目一味攤平",
+        "可等待盤勢反彈時機進行部位調整",
+        "參考專業分析師的解套邏輯與資金規劃"
+      ],
+      "risk_notes": [
+        "投資決策應評估自身風險承受能力",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "T77VsldvZfA_auto",
+      "publish_date": "2026-12-25",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "T77VsldvZfA",
+      "video_url": "https://www.youtube.com/watch?v=T77VsldvZfA",
+      "title": "【精華】攤平攤到手軟？台達電還能抱嗎？ 老先覺教2招短套股解套《鈔錢部署》盧燕俐 ft.杜金龍 20261225",
+      "market_view": "針對台達電等短期套牢個股，專家解析盲目攤平的常見風險，並分享運用兩種方法進行解套的投資策略。",
+      "key_signals": [
+        "分析台達電一路向下攤平導致愈套愈深的原因與風險",
+        "探討短期套牢股票的應對心態與資金控管",
+        "由專家杜金龍分享短期套牢股的 2 種解套方法"
+      ],
+      "risk_notes": [
+        "盲目向下攤平可能放大投資虧損與資金壓力",
+        "內容僅供參考，投資人應獨立判斷，審慎評估並自負投資風險"
+      ],
+      "status": "SUMMARIZED"
+    },
     {
       "record_id": "HxERI2O8cOs_auto",
       "publish_date": "2026-12-24",
