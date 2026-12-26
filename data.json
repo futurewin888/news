@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T00:15:37+08:00",
+  "updated_at": "2026-12-26T23:32:18+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -37,6 +37,26 @@
     }
   ],
   "videos": [
+    {
+      "record_id": "tfEWoFAUMAY_auto",
+      "publish_date": "2026-12-26",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "tfEWoFAUMAY",
+      "video_url": "https://www.youtube.com/watch?v=tfEWoFAUMAY",
+      "title": "輝達跌近腰斬，還能安心抱？吳嘉隆這樣看 #輝達 #吳嘉隆 #盧燕俐 #shorts 20261226",
+      "market_view": "針對輝達股價大幅回檔，探討其長線基本面前景是否改變，以及市場是否存在誤判情況。",
+      "key_signals": [
+        "分析輝達股價下跌是長線前景改變還是市場看錯",
+        "評估AI類股與美股的長期投資價值",
+        "專家針對當前市場波動的綜合解析"
+      ],
+      "risk_notes": [
+        "股價波動劇烈，投資人應理性評估自身風險承受能力",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
     {
       "record_id": "7LMpSkhl9ag_auto",
       "publish_date": "2026-12-25",
@@ -153,6 +173,26 @@
       ],
       "risk_notes": [
         "年底盤勢變數較多，操作宜謹慎嚴守紀律",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "mHIcqX3pfaU_auto",
+      "publish_date": "2026-12-24",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "mHIcqX3pfaU",
+      "video_url": "https://www.youtube.com/watch?v=mHIcqX3pfaU",
+      "title": "這盤有夠鳥。這週三殺盤原因曝光 ! 史上最扯的原因...  #20261223盤後 #操作思維  #盤勢節奏",
+      "market_view": "台股近期盤勢震盪偏弱，主因特定殺盤因素影響，投資人應保持理性觀察盤勢節奏。",
+      "key_signals": [
+        "週三出現殺盤現象及相關原因分析",
+        "近期盤勢節奏與操作思維調整",
+        "盤後技術面與籌碼面變化觀察"
+      ],
+      "risk_notes": [
+        "股市投資具一定風險，操作應嚴守紀律",
         "內容僅供參考，不構成投資建議"
       ],
       "status": "SUMMARIZED"
