@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T23:32:18+08:00",
+  "updated_at": "2026-12-27T23:52:31+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -37,6 +37,46 @@
     }
   ],
   "videos": [
+    {
+      "record_id": "8yvNMEAiLdk_auto",
+      "publish_date": "2026-12-27",
+      "channel_key": "richtohappy",
+      "channel_name": "金唬男【美股】唬口直斷",
+      "video_id": "8yvNMEAiLdk",
+      "video_url": "https://www.youtube.com/watch?v=8yvNMEAiLdk",
+      "title": "均線上彎，短線偏多操作，但長期空頭趨勢不變",
+      "market_view": "均線上彎，顯示短線呈現偏多操作格局，但長期空頭趨勢維持不变。",
+      "key_signals": [
+        "均線上彎提供短線偏多操作機會",
+        "長期整體趨勢仍屬空頭",
+        "應搭配技術面與基本面綜合評估"
+      ],
+      "risk_notes": [
+        "嚴格執行分批進場與快速停損紀律",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "JneEjstKBPs_auto",
+      "publish_date": "2026-12-27",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "JneEjstKBPs",
+      "video_url": "https://www.youtube.com/watch?v=JneEjstKBPs",
+      "title": "台美股殺盤過後心累，還好這狀況總是重演？ #台股 #美股 #吳嘉隆 #盧燕俐 #shorts 20261227",
+      "market_view": "台美股經歷重挫殺盤後，歷史經驗顯示市場常出現特定重演狀況。本集節目透過盤勢分析，探討大跌過後的市場變化與投資心態調整。",
+      "key_signals": [
+        "台股與美股近期出現明顯殺盤與重挫",
+        "回顧歷次股市大跌後的走勢與市場變化",
+        "專家解析盤勢並提供投資人心態建構"
+      ],
+      "risk_notes": [
+        "股市投資具高度波動性，應保持良好投資心態與風險意識",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
     {
       "record_id": "tfEWoFAUMAY_auto",
       "publish_date": "2026-12-26",
