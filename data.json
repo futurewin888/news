@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T23:52:31+08:00",
+  "updated_at": "2026-12-29T03:46:28+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -37,6 +37,46 @@
     }
   ],
   "videos": [
+    {
+      "record_id": "_h9-OpI0P0g_auto",
+      "publish_date": "2026-12-28",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "_h9-OpI0P0g",
+      "video_url": "https://www.youtube.com/watch?v=_h9-OpI0P0g",
+      "title": "羊年Q1還有低點　AI財測恐下修？ 李鎮宇點名資安、機器人、傳產接力卡位 2026台股代表字出爐《鈔錢部署》盧燕俐 ft.李鎮宇 20261228",
+      "market_view": "專家預期羊年第一季台股可能仍有低點，AI狂牛轉為慢牛反而能走得更遠，建議關注下修時的買點並留意類股輪動。",
+      "key_signals": [
+        "美國晶片法案衝擊與稀土牌需持續留意",
+        "AI財測若向下修正，反而可能浮現較佳的布局買點",
+        "首季紅包行情可關注機器人、資安與傳產股等接力卡位機會"
+      ],
+      "risk_notes": [
+        "台股上半年走勢可能呈現慢磨格局，投資人應審慎評估市場波動",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "kbzUY9daFOM_auto",
+      "publish_date": "2026-12-28",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "kbzUY9daFOM",
+      "video_url": "https://www.youtube.com/watch?v=kbzUY9daFOM",
+      "title": "【不該來的還是來了... 】被川普這樣一搞...這盤要怎麼玩 ?今年剩3個交易日你會怎麼做 ?｜19:30直播解盤 Mr.永年 李 2026/12/28",
+      "market_view": "受美國總統川普相關政策與動向影響，台股盤勢面臨變數，需審慎應對今年最後三個交易日的行情。",
+      "key_signals": [
+        "關注川普相關言論與政策對盤勢造成的實際影響",
+        "觀察年底封關前最後三個交易日的市場資金動向與量價變化",
+        "留意盤中個股強弱表現及法人佈局方向"
+      ],
+      "risk_notes": [
+        "年底封關前夕盤勢震盪可能加劇，操作宜嚴守紀律",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
     {
       "record_id": "8yvNMEAiLdk_auto",
       "publish_date": "2026-12-27",
