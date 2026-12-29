@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T03:46:28+08:00",
+  "updated_at": "2026-12-30T00:58:07+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -37,6 +37,46 @@
     }
   ],
   "videos": [
+    {
+      "record_id": "61Jm-emcS0c_auto",
+      "publish_date": "2026-12-29",
+      "channel_key": "richtohappy",
+      "channel_name": "金唬男【美股】唬口直斷",
+      "video_id": "61Jm-emcS0c",
+      "video_url": "https://www.youtube.com/watch?v=61Jm-emcS0c",
+      "title": "短線謹慎樂觀。長線依然看空。今天影片有彩蛋",
+      "market_view": "主持人對美股短線持謹慎樂觀態度，但拉長來看，長線依然保持看空觀點。",
+      "key_signals": [
+        "短線走勢謹慎樂觀",
+        "長線趨勢依然看空",
+        "影片內容包含彩蛋分享"
+      ],
+      "risk_notes": [
+        "本內容僅供參考，不構成任何投資建議",
+        "投資操作應嚴守分批進場與快速停損紀律"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "kdFV42Q8_qc_auto",
+      "publish_date": "2026-12-29",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "kdFV42Q8_qc",
+      "video_url": "https://www.youtube.com/watch?v=kdFV42Q8_qc",
+      "title": "【詭譎多變的盤】今天漲成這樣，你敢出手嗎 ? .....我出手了 ! | Mr.永年 李 2026/12/29",
+      "market_view": "台股盤勢詭譎多變但今日出現大漲，分析師表示面對這樣的盤勢自己已經出手進場。",
+      "key_signals": [
+        "盤勢走勢詭譎多變",
+        "今日行情出現明顯漲勢",
+        "分析師已實際出手布局"
+      ],
+      "risk_notes": [
+        "投資操作應保持審慎並注意市場波動風險",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
     {
       "record_id": "_h9-OpI0P0g_auto",
       "publish_date": "2026-12-28",
