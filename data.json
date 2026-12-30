@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T19:41:02+08:00",
+  "updated_at": "2026-12-31T00:50:22+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -74,6 +74,46 @@
       "risk_notes": [
         "操作應避免憑猜測，須依循紀律",
         "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "GoPZA0M4woQ_auto",
+      "publish_date": "2026-12-30",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "GoPZA0M4woQ",
+      "video_url": "https://www.youtube.com/watch?v=GoPZA0M4woQ",
+      "title": "黃仁勳這次說錯了？李鎮宇說出晶片銷中的看法 #輝達 #李鎮宇 #盧燕俐 #shorts 20261230",
+      "market_view": "針對輝達晶片是否銷往中國的議題，專家李鎮宇提出與黃仁勳不同的觀點與深度解析。",
+      "key_signals": [
+        "探討晶片出口中國對輝達營運與全球市場的實際影響",
+        "分析美中科技戰與半導體供應鏈的最新動態",
+        "比較黃仁勳與市場專家對AI晶片政策的不同看法"
+      ],
+      "risk_notes": [
+        "地緣政治與出口管制政策變化快速，相關產業具備高度不確定性",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "K7wEZv4KUvk_auto",
+      "publish_date": "2026-12-30",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "K7wEZv4KUvk",
+      "video_url": "https://www.youtube.com/watch?v=K7wEZv4KUvk",
+      "title": "【精華】景氣大好股市卻虛累累？AI訂單藏隱憂 李鎮宇：2027台股跟你想的不一樣《鈔錢部署》盧燕俐 ft.李鎮宇 20261230",
+      "market_view": "探討景氣佳但台股走勢疲弱的原因，解析AI訂單背後的隱憂及投資過熱風險，並展望2027年台股變化。",
+      "key_signals": [
+        "景氣表現良好但台股走勢相對疲弱",
+        "AI訂單潛藏隱憂需持續觀察",
+        "先前AI投資過熱可能帶來的市場風險"
+      ],
+      "risk_notes": [
+        "投資人應獨立判斷，審慎評估市場風險",
+        "內容僅供參考，不構成任何投資建議"
       ],
       "status": "SUMMARIZED"
     },
