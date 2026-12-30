@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T00:58:07+08:00",
+  "updated_at": "2026-12-30T19:41:02+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -37,6 +37,46 @@
     }
   ],
   "videos": [
+    {
+      "record_id": "a5hKXnv9SS0_auto",
+      "publish_date": "2026-12-30",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "a5hKXnv9SS0",
+      "video_url": "https://www.youtube.com/watch?v=a5hKXnv9SS0",
+      "title": "【細思極恐】今年與去年12/30成交量竟只差9億？去年1月一路...，今年也會重演?! | Mr.永年 李 2026/12/30",
+      "market_view": "台股今年與去年12月30日的成交量極為接近，市場擔憂是否會重演去年1月一路下跌的走勢。本內容僅供行情觀察與討論。",
+      "key_signals": [
+        "今年與去年12月30日成交量僅差9億元",
+        "比對去年1月開始的走勢變化與歷史軌跡",
+        "關注盤勢量能變化及後續走勢發展"
+      ],
+      "risk_notes": [
+        "歷史數據與走勢僅供參考，不代表未來必然重演",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "1xgkzbMAiMA_auto",
+      "publish_date": "2026-12-30",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "1xgkzbMAiMA",
+      "video_url": "https://www.youtube.com/watch?v=1xgkzbMAiMA",
+      "title": "【別用猜的!】所以要怎麼做...，半被動式操作???   #盤後 #操作思維  #盤勢節奏",
+      "market_view": "本集探討在目前盤勢節奏下，如何運用半被動式操作策略來應對市場波動，避免憑感覺盲目猜測。",
+      "key_signals": [
+        "建立標準化的操作思維與節奏",
+        "採用半被動式操作來降低情緒干擾",
+        "透過理性規劃來應對盤勢變化"
+      ],
+      "risk_notes": [
+        "操作應避免憑猜測，須依循紀律",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
     {
       "record_id": "61Jm-emcS0c_auto",
       "publish_date": "2026-12-29",
