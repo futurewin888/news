@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T00:50:22+08:00",
+  "updated_at": "2026-12-31T21:34:38+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -37,6 +37,46 @@
     }
   ],
   "videos": [
+    {
+      "record_id": "fyueamYLfmU_auto",
+      "publish_date": "2026-12-31",
+      "channel_key": "richtohappy",
+      "channel_name": "金唬男【美股】唬口直斷",
+      "video_id": "fyueamYLfmU",
+      "video_url": "https://www.youtube.com/watch?v=fyueamYLfmU",
+      "title": "【風險】與【機會】並存的 2027 年。崩盤下，我的最佳選擇",
+      "market_view": "影片探討 2027 年市場風險與機會並存的情況，並在崩盤情境下分享個人的最佳應對選擇與投資心法。",
+      "key_signals": [
+        "強調分批進場與快速停損的紀律",
+        "嚴格執行只有賺錢可以加碼的原則",
+        "不接受帳上盈餘變成虧損的風險控管"
+      ],
+      "risk_notes": [
+        "防範詐騙集團，頻道不販賣課程、不提供投資建議、不成立私人群組",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "HZuCgdQJUmE_auto",
+      "publish_date": "2026-12-31",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "HZuCgdQJUmE",
+      "video_url": "https://www.youtube.com/watch?v=HZuCgdQJUmE",
+      "title": "台光電套牢怎解？買在5000還能抱？ 台股盤整恐再半年 林正峰、許博傑教你解套《鈔錢部署》盧燕俐 ft.林正峰 許博傑 20261231",
+      "market_view": "台股預期將面臨約半年的盤整期，專家建議透過主動式ETF與債券配置來因應市場波動，並留意個別個股與總體經濟風險。",
+      "key_signals": [
+        "台光電營收成長但股價不漲反跌，投資人需留意相關基本面與3大風險。",
+        "台股恐面臨半年盤整，專家提出2027年相關投資策略與紅包行情卡位方向（如聯發科、大立光）。",
+        "債券配置可關注非投等債ETF或排除極端風險的標的（如00994B），分散風險並兼顧收益。"
+      ],
+      "risk_notes": [
+        "市場震盪期間應留意CoreWeave等信用風險對股市的潛在牽動。",
+        "內容僅供參考，不構成投資建議。"
+      ],
+      "status": "SUMMARIZED"
+    },
     {
       "record_id": "a5hKXnv9SS0_auto",
       "publish_date": "2026-12-30",
