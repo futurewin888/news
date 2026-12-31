@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T21:34:38+08:00",
+  "updated_at": "2027-01-01T00:59:27+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -74,6 +74,46 @@
       "risk_notes": [
         "市場震盪期間應留意CoreWeave等信用風險對股市的潛在牽動。",
         "內容僅供參考，不構成投資建議。"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "GM_01JzC3zU_auto",
+      "publish_date": "2026-12-31",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "GM_01JzC3zU",
+      "video_url": "https://www.youtube.com/watch?v=GM_01JzC3zU",
+      "title": "獅公的武器為什麼是白蘿蔔劍?因為...一蘿破天，讓大家再2027年有個好彩頭 !   #盤後 #操作思維  #盤勢節奏",
+      "market_view": "本次直播主要探討台股盤勢節奏與操作思維，並祝福投資人在2027年能有好的開始。",
+      "key_signals": [
+        "關注盤勢節奏與操作思維的調整",
+        "利用獅公傳奇APP與線上表單進行互動與發問",
+        "留意相關社群與粉絲團的即時資訊"
+      ],
+      "risk_notes": [
+        "投資操作應保持理性，嚴守紀律",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "H1op1OKGtdc_auto",
+      "publish_date": "2026-12-31",
+      "channel_key": "leon888",
+      "channel_name": "李永年",
+      "video_id": "H1op1OKGtdc",
+      "video_url": "https://www.youtube.com/watch?v=H1op1OKGtdc",
+      "title": "【2027精彩大變盤】史上最長萬點上引線！2026最後一天，台股留下了你不知道的... ! | Mr.永年 李 2026/12/30",
+      "market_view": "台股在2026年最後一個交易日出現歷史上罕見的長萬點上引線，顯示盤勢波動劇烈，隱含市場結構轉變與潛在變局。",
+      "key_signals": [
+        "2026年封關日台股留下罕見的長萬點上引線",
+        "盤面結構與多空力道在年底出現劇烈變化",
+        "需密切關注後續指數能否化解上引線的賣壓"
+      ],
+      "risk_notes": [
+        "面對歷史罕見的技術型態，操作上應提高風險意識並嚴守交易紀律",
+        "內容僅供參考，不構成投資建議"
       ],
       "status": "SUMMARIZED"
     },
