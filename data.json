@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T00:59:27+08:00",
+  "updated_at": "2027-01-02T01:07:17+08:00",
   "site_url": "https://futurewin888.github.io/news",
   "isolation_note": "獨立 GAS 專案與獨立 Google Sheet 儲存。",
   "channels": [
@@ -37,6 +37,46 @@
     }
   ],
   "videos": [
+    {
+      "record_id": "hsgtT-ddbBo_auto",
+      "publish_date": "2027-01-01",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "hsgtT-ddbBo",
+      "video_url": "https://www.youtube.com/watch?v=hsgtT-ddbBo",
+      "title": "2027台股怎麼走？李鎮宇用這1個字形容 #台股 #李鎮宇 #盧燕俐 #shorts 20270101",
+      "market_view": "專家李鎮宇針對2027年台股走勢給出前瞻看法，解析未來盤勢是會一路創高還是震盪整理。",
+      "key_signals": [
+        "關注2027年台股整體盤勢發展與結構變化",
+        "專家對於未來市場走勢的單字核心形容與邏輯",
+        "留意總體經濟與產業趨勢對加權指數的影響"
+      ],
+      "risk_notes": [
+        "影片內容為來賓個人觀點與預測，市場走勢具備不確定性",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
+    {
+      "record_id": "7dcTfxYdiks_auto",
+      "publish_date": "2027-01-01",
+      "channel_key": "ctsfeatured",
+      "channel_name": "鈔錢部署–華視優選",
+      "video_id": "7dcTfxYdiks",
+      "video_url": "https://www.youtube.com/watch?v=7dcTfxYdiks",
+      "title": "【精華】看旺景氣卻看衰股價？台廠誰遭殃？李鎮宇：黃仁勳這件事看錯《鈔錢部署》盧燕俐 ft.李鎮宇 20270101",
+      "market_view": "節目探討景氣持續看旺但部分台廠股價可能承壓的矛盾現象，並分析輝達晶片銷往中國的相關議題與潛在變數。",
+      "key_signals": [
+        "景氣續看旺與台廠股價承壓之關聯性分析",
+        "輝達晶片銷往中國事件與黃仁勳的判讀盲點",
+        "專家李鎮宇與主持人盧燕俐深度剖析產業趨勢"
+      ],
+      "risk_notes": [
+        "部分台廠可能面臨股價與景氣不同步的壓力",
+        "內容僅供參考，不構成投資建議"
+      ],
+      "status": "SUMMARIZED"
+    },
     {
       "record_id": "fyueamYLfmU_auto",
       "publish_date": "2026-12-31",
